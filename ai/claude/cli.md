@@ -12,6 +12,7 @@
 - [Skills](#skills)
 - [Agentes](#agentes)
 - [CLAUDE.md global](#claudemd-global)
+- [Linux sin interfaz gráfica](#linux-sin-interfaz-gráfica)
 - [Prompt de importación](#prompt-de-importación)
 
 ---
@@ -280,6 +281,25 @@ Va en `~/.claude/CLAUDE.md`.
 
 ---
 
+## Linux sin interfaz gráfica
+
+En un servidor sin entorno gráfico (headless) cambia lo siguiente:
+
+- No agregar MCPs de aplicaciones gráficas, como vectorcraft.
+- chrome-devtools: sin `--autoConnect` (no hay navegador abierto al que conectarse) y con `--headless`. Requiere Chrome/Chromium instalado en el servidor.
+
+```sh
+claude mcp add chrome-devtools --scope user -- npx -y chrome-devtools-mcp@latest --no-usage-statistics --headless
+```
+
+- claude-mem: el instalador y el visor web se sirven en `localhost` del servidor (worker en el puerto `37746`). Para abrirlos desde tu PC, conectarse por SSH con redirección de puerto y abrir `http://localhost:37746` en el navegador local:
+
+```sh
+ssh -L 37746:127.0.0.1:37746 usuario@servidor
+```
+
+---
+
 ## Prompt de importación
 
 Para pegar en una instalación nueva de Claude Code (Windows PowerShell o Linux):
@@ -294,5 +314,6 @@ Leé el archivo https://raw.githubusercontent.com/NogyJ0D/docs/main/ai/claude/cl
 5. Agregá el MCP chrome-devtools preguntándome la ruta del perfil del navegador.
 6. Preguntame si quiero agregar el MCP vectorcraft y, si sí, pedime el token.
 7. Nunca escribas secretos ni tokens en archivos que se versionan.
-8. Al final ejecutá `claude mcp list` y `claude plugin list` (o `/plugin`) y reportame el resultado.
+8. Si es un Linux sin interfaz gráfica, seguí la sección "Linux sin interfaz gráfica": no agregues vectorcraft, configurá chrome-devtools headless y sin --autoConnect, y recordame abrir el túnel SSH para la página local de claude-mem.
+9. Al final ejecutá `claude mcp list` y `claude plugin list` (o `/plugin`) y reportame el resultado.
 ```
